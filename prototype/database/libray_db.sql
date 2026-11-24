@@ -1,0 +1,8 @@
+-- ============================================================================
+-- File: library_db.sql
+-- Purpose: Complete database schema for the Municipal Library System (Parts A & B)[cite: 1].
+-- TODO:
+--   1. Create tables with primary & foreign keys: roles, users, books, reservations, loans[cite: 1].
+--   2. Ensure each row in `books` represents a single physical copy[cite: 1].
+--   3. Seed initial `roles` records ('member' and 'librarian')[cite: 1].
+-- ============================================================================
