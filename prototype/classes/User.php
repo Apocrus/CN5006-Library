@@ -26,8 +26,6 @@ class User {
      * @return array{message: string, success: bool}
      */
     public function register($username, $email, $password, $roleId, $regCode) {
-
-        
         $username = trim($username);
         $email = trim($email);
         $regCode = trim($regCode);
@@ -57,7 +55,6 @@ class User {
         $stmt = $this->conn->prepare('INSERT INTO users (username, email, password_hash, role_id) VALUES (?, ?, ?, ?)');
         $stmt->execute([$username, $email, $securePass, $roleId]);
         return ['success'=> true,'message'=> 'Account created successfully'];
-        
     }
     /**
      * verifies user credentials and returns user data on success

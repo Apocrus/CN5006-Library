@@ -1,13 +1,47 @@
 <?php
 /**
- * Class Auth
- *
- * Handles PHP session lifecycle and Role-Based Access Control (RBAC) route guards[cite: 1].
- *
- * @package MunicipalLibrary\Classes
+ * handles PHP session lifecycle and RBAC route guards
  */
-// TODO:
-//   1. Initialize session safely and store user_id, username, and role_id upon login[cite: 1].
-//   2. logout(): Destroy active session data and redirect to index.php[cite: 1].
-//   3. requireLogin(): Redirect unauthenticated users to login.php[cite: 1].
-//   4. requireRole(int $allowedRoleId): Redirect mismatched roles to forbidden.php ("Forbidden Action")[cite: 1].
+class Auth {
+    public static function startSession(){
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    public static function loginUser(array $user){
+        self::startSession();
+        session_regenerate_id(true);
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['user_id'] = (int)$user['user_id'];
+        $_SESSION['role_id'] = (int)$user['role_id'];
+    }
+
+    public static function isLoggedIn():bool {
+        self::startSession();
+        return isset($_SESSION['user_id']);
+    }
+
+    public static function logout($redirectPath = 'index.php') {
+        self::startSession();
+        $_SESSION = [];
+        session_destroy();
+        header("Location: $redirectPath");
+        exit();
+    }
+
+    public static function requireLogin($loginPath = 'login.php') {
+        if (!self::isLoggedIn()) {
+            header("Location: $loginPath");
+            exit();
+        }
+    }
+
+    public static function requireRole(int $allowedRoleId, $basePath = '') {
+        self::requireLogin($basePath . 'login.php');
+        if ((int)$_SESSION['role_id'] !== $allowedRoleId) {
+            header("Location: " . $basePath . "forbidden.php");
+            exit();
+        }
+    }
+}
