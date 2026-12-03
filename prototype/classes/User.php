@@ -51,7 +51,7 @@ class User {
         }
 
         $securePass = password_hash($password, PASSWORD_DEFAULT);
-
+        
         $stmt = $this->conn->prepare('INSERT INTO users (username, email, password_hash, role_id) VALUES (?, ?, ?, ?)');
         $stmt->execute([$username, $email, $securePass, $roleId]);
         return ['success'=> true,'message'=> 'Account created successfully'];

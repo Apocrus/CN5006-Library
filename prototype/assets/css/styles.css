@@ -1,7 +1,567 @@
-/* ============================================================================
- * File: style.css
- * Purpose: Responsive UI styling across Desktop, Tablet, and Mobile viewports[cite: 1].
- * TODO:
- *   1. Define clean CSS variables, typography, and card/form layouts.
- *   2. Implement Flexbox/Grid structures and media queries for mobile responsiveness[cite: 1].
- * ============================================================================ */
+/* general background and base styles for all pages */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #a68660;
+    color: #ffe6ac;
+}
+
+/* Navigation bar */
+.topnav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: linear-gradient(to bottom,
+            rgba(69, 32, 15, 1) 0%,
+            rgba(69, 32, 15, 0.8) 60%,
+            rgba(69, 32, 15, 0) 100%);
+    padding-bottom: 20px;
+    box-sizing: border-box;
+}
+
+/* topnav left */
+.topnav-left {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.topnav-centre {
+    justify-self: center;
+}
+
+.topnav a {
+    color: #ffe6ac;
+    text-align: center;
+    padding: 20px 16px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.topnav a:hover {
+    background-color: #633f2f;
+    color: black;
+}
+
+.topnav a.active {
+    background-color: #bc703f;
+    color: white;
+}
+
+/*topnav right*/
+.topnav-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* buttons for nav*/
+.button,
+.topnav a.button {
+    background-color: #a85c2b;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 8px 2px;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #593423;
+}
+
+.button:hover,
+.topnav a.button:hover {
+    background-color: #BC703F;
+    color: white;
+}
+
+.button:active,
+.topnav a.button:active {
+    transform: translateY(2px);
+}
+
+#usrbutton {
+    margin-right: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* index background */
+.hero {
+    min-height: 75vh;
+    padding: 120px 10% 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    color: #ffe6ac;
+    background-image:
+        linear-gradient(to bottom,
+            rgba(31, 10, 8, 0.7) 0%,
+            rgba(31, 10, 8, 0) 25%,
+            rgba(166, 134, 96, 0.85) 80%,
+            rgba(166, 134, 96, 1) 100%),
+        url("../../pictures/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* index big text in the middle */
+.hero-title {
+    font-family: Georgia, serif;
+    font-size: 64px;
+    letter-spacing: 0.45em;
+    margin-bottom: 80px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* index description under big text */
+.hero-desc {
+    font-family: Georgia, serif;
+    max-width: 900px;
+    line-height: 1.5;
+    color: #ffe6ac;
+    margin-bottom: 100px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* searchbar */
+.searchbar {
+    padding: 6px 16px;
+    border: none;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: #a85c2b;
+    text-align: center;
+    border-radius: 70.3px;
+    height: 30px;
+    width: min(500px, 36vw);
+    box-sizing: border-box;
+}
+
+.searchbar::placeholder {
+    color: #ffffff;
+}
+
+/* FORBIDDEN SITE CSS */
+#body-forbidden {
+    background-color: #45200F;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.forbidden-edits-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 24px 60px;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+.forbidden-edits-text h1 {
+    font-size: 56px;
+    margin: 0 0 16px;
+}
+
+.forbidden-edits-text p {
+    font-size: 20px;
+    max-width: 600px;
+    line-height: 1.5;
+    margin: 0 0 28px;
+}
+
+/* FOOTER CSS STUFF */
+.footer-horizontal-line {
+    border: none;
+    background-color: #45200F;
+    height: 1px;
+    margin-top: auto;
+    width: 100%;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px 16px;
+    color: #FFE6AC;
+}
+
+.Footer-login {
+    margin-top: 500px
+}
+
+.Footer-register {
+    margin-top: 400px
+}
+
+/* RECOMMENDATION SECTION CSS */
+.recbar {
+    background-color: #59342380;
+    min-height: 400px;
+    margin-top: 250px;
+    width: 100%;
+}
+
+.recommended-tab {
+    display: block;
+    background-color: #BC703F;
+    width: fit-content;
+    margin: 0 auto;
+    color: #45200F;
+    font-size: 22px;
+    letter-spacing: 22px;
+    padding: 12px 14px 12px 36px;
+    border-radius: 0 0 35px 35px;
+}
+
+/* makes the books be in a row */
+.book-row {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 36px 40px 48px;
+}
+
+/* the book cards */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+    text-decoration: none;
+}
+
+/* the book covers */
+.book-cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #d9d9d9;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* the book title */
+.book-title {
+    margin-top: 12px;
+    padding: 0 4px;
+    color: #FFE6AC;
+    font-size: 18px;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.35;
+    letter-spacing: 0.4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.75);
+    transition: color 0.2s ease;
+}
+
+a.book-card:hover .book-cover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+a.book-card:hover .book-title {
+    color: #ffffff;
+}
+
+/* map and location section */
+.location-section {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    padding: 60px 5%;
+    box-sizing: border-box;
+    background-color: #ecc085;
+}
+
+.location-map {
+    flex: 1.6;
+    min-height: 400px;
+    background-color: #45200F;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+}
+
+.location-info {
+    flex: 1;
+    text-align: center;
+    color: #45200F;
+}
+
+.location-info h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0 0 24px;
+}
+
+.location-info p {
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+/* forms */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#registerForm,
+#loginForm {
+    background-color: #45200F;
+    width: 90%;
+    max-width: 440px;
+    margin: 140px auto 60px;
+    padding: 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 14px;
+}
+
+#registerForm .button,
+#loginForm .button {
+    width: 100%;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.form-group input.input-error,
+.form-group select.input-error {
+    border-color: #ff6b6b;
+}
+
+/* success and error message for login in and register */
+.error-msg {
+    color: #ffb3b3;
+    font-size: 13px;
+    display: block;
+}
+
+.success-msg {
+    color: #b7f0b1;
+}
+
+/* responsive layout for tablets and phones */
+@media screen and (max-width: 900px) {
+    .topnav {
+        position: relative;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px 16px 16px;
+        background: #45200F;
+    }
+
+    .topnav-left,
+    .topnav-centre,
+    .topnav-right {
+        justify-self: center;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .topnav-centre {
+        display: flex;
+    }
+
+    .searchbar {
+        width: 100%;
+        max-width: 420px;
+        height: 36px;
+    }
+
+    #usrbutton {
+        margin-right: 2px;
+    }
+
+    .hero {
+        min-height: 60vh;
+        padding: 48px 6% 32px;
+    }
+
+    .hero-title {
+        font-size: 38px;
+        letter-spacing: 0.18em;
+        margin-bottom: 32px;
+    }
+
+    .hero-desc {
+        font-size: 17px;
+        margin-bottom: 36px;
+    }
+
+    .recbar {
+        margin-top: 60px;
+    }
+
+    .recommended-tab {
+        font-size: 18px;
+        letter-spacing: 8px;
+        padding: 10px 18px 10px 26px;
+    }
+
+    .location-section {
+        flex-direction: column;
+        gap: 24px;
+        padding: 36px 5%;
+    }
+
+    .location-map {
+        width: 100%;
+        min-height: 320px;
+    }
+
+    #map {
+        height: 320px;
+    }
+
+    .forbidden-edits-text {
+        padding: 60px 20px;
+    }
+
+    .forbidden-edits-text h1 {
+        font-size: 36px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .topnav a {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+        letter-spacing: 0.1em;
+    }
+
+    .book-row {
+        gap: 20px;
+        padding: 24px 16px 36px;
+    }
+
+    .book-card {
+        width: 140px;
+    }
+}
+
+/*Dashboard categories
+how the fuck do I center this hoe*/
+.collapse {
+    margin-top: 100px;
+    cursor: pointer;
+    background-color: #A85C2B;
+    border: none;
+    outline: none;
+    font-size: 25px;
+    border-radius: 0px 50px 50px 0px;
+    letter-spacing: 22px;
+    display: block;
+    width: fit-content;
+    font-size: 22px;
+}
+
+.active, .collapse:hover {
+    cursor: pointer;
+    background-color: #703d1a;
+    border-radius: 0px 50px 50px 0px;
+    letter-spacing: 22px;
+    display: block;
+    width: fit-content;
+    font-size: 22px;
+}
+
+.text {
+    background-color: #59342380;
+    display: none; /*at block it makes the others work but can't collapse afterward, so odd*/
+    font-size: 20px;
+    min-height: 400px;
+}
+
+.dashtext {
+    font-family: Georgia, serif;
+    color:#FFE6AC;
+}
+
+.dashboard-bg-color {
+    background-color:#45200F;
+}
+
+/*admin CSS stuff */
+.admin-option {
+    margin-top: 100px;
+    cursor: pointer;
+    background-color: #703d1a;
+    color: #FFE6AC;
+    border-radius: 50px 50px 50px 50px;
+    letter-spacing: 10px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.searchbar2 {
+    padding: 6px 16px;
+    border: none;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: #a85c2b;
+    text-align: center;
+    border-radius: 70.3px;
+    height: 30px;
+    width: min(180px, 36vw);
+    box-sizing: border-box;
+}
+
+.searchbar2::placeholder {
+    color: #ffffff;
+}
+
+.section-tab {
+    text-align: right;
+    margin-top: 150px;
+    font-size: 50px;
+    letter-spacing: 10px;
+}

@@ -1,8 +1,6 @@
 <?php
 /**
- * Logout Handler
- *
- * Destroys the active PHP session and returns the user to the public landing page[cite: 1].
+ * destroys the active user session and redirects to the public landing page
  */
-// TODO:
-//   1. Call Auth::logout() to clear $_SESSION, destroy the session, and redirect to index.php[cite: 1].
+require_once __DIR__ . '/classes/Auth.php';
+Auth::logout();

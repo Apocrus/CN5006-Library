@@ -1,9 +1,22 @@
 <?php
 /**
- * Member Placeholder View (Part B)
- *
- * Restricted exclusively to users with the Member role[cite: 1].
+ * member catalog placeholder page (Part B)
  */
-// TODO:
-//   1. Enforce Auth::requireRole(MEMBER_ROLE_ID) at the top (triggers "Forbidden Action" for Librarians)[cite: 1].
-//   2. Render placeholder UI for Part B functionality[cite: 1].
+require_once __DIR__ . '/../classes/Auth.php';
+require_once __DIR__ . '/../config/Database.php';
+
+Auth::requireRole(Database::roleMemID, '../');
+
+$basePath = '../';
+$pageTitle = 'Κατάλογος Βιβλίων - Δημοτική Βιβλιοθήκη';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/navbar.php';
+?>
+
+<main>
+    <h1>Κατάλογος Βιβλίων</h1>
+    <p>Η λειτουργικότητα του καταλόγου βιβλίων θα υλοποιηθεί στο Β΄ Μέρος της εργασίας.</p>
+    <a href="../dashboard.php" class="button">Επιστροφή στον Πίνακα Ελέγχου</a>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

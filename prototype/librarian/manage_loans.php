@@ -1,9 +1,22 @@
 <?php
 /**
- * Librarian Placeholder View (Part B)
- *
- * Restricted exclusively to users with the Librarian role[cite: 1].
+ * librarian loan management placeholder page (Part B)
  */
-// TODO:
-//   1. Enforce Auth::requireRole(LIBRARIAN_ROLE_ID) at the top (triggers "Forbidden Action" for Members)[cite: 1].
-//   2. Render placeholder UI for Part B functionality[cite: 1].
+require_once __DIR__ . '/../classes/Auth.php';
+require_once __DIR__ . '/../config/Database.php';
+
+Auth::requireRole(Database::roleLibID, '../');
+
+$basePath = '../';
+$pageTitle = 'Διαχείριση Δανεισμών - Δημοτική Βιβλιοθήκη';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/navbar.php';
+?>
+
+<main>
+    <h1>Διαχείριση Δανεισμών</h1>
+    <p>Η λειτουργικότητα διαχείρισης δανεισμών θα υλοποιηθεί στο Β΄ Μέρος της εργασίας.</p>
+    <a href="../dashboard.php" class="button">Επιστροφή στον Πίνακα Ελέγχου</a>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

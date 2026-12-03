@@ -16,7 +16,7 @@ class Database {
     private $password = '';
     
     /**
-     * Summary of getConnection
+     * creates and returns a PDO connection to the library database
      * @return PDO
      */
     public function getConnection() {

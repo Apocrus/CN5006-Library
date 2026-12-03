@@ -1,9 +1,27 @@
 <?php
 /**
- * Shared HTML5 Document Header
- *
- * Outputs <head> metadata, responsive viewport tags, style.css, and optional Leaflet.js assets[cite: 1].
+ * shared HTML5 header and head assets
  */
-// TODO:
-//   1. Include responsive meta viewport tag and link assets/css/style.css[cite: 1].
-//   2. Conditionally include Leaflet.js CSS & JS CDN links on the public landing page[cite: 1].
+require_once __DIR__ . '/../classes/Auth.php';
+Auth::startSession();
+
+$basePath = $basePath ?? '';
+$pageTitle = $pageTitle ?? 'CN5006 Library';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <link rel="stylesheet" href="<?= $basePath ?>assets/css/styles.css">
+    <?php if (!empty($includeLeaflet)): ?>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+              integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+              crossorigin="">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+                crossorigin=""></script>
+    <?php endif; ?>
+</head>
+<body<?= !empty($bodyId) ? ' id="' . htmlspecialchars($bodyId) . '"' : '' ?>>
